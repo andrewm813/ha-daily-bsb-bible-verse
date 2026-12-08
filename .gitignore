@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Home Assistant (local configuration contains secrets; never commit it)
+.ha/
+config/
+.DS_Store
+.venv*/

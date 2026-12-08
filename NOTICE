@@ -1,0 +1,18 @@
+Berean Standard Bible text
+===========================
+
+The file ``custom_components/daily_bible_verse/verses.tsv`` is derived,
+with whitespace normalised only, from the Berean Standard Bible (BSB)
+verse-by-verse text file published by the Berean Bible Translation
+Committee at https://bereanbible.com/bsb.txt (downloaded 8 December 2026,
+text updated to the 3rd printing).
+
+The BSB text was dedicated to the public domain on 30 April 2023.
+No licence is required for any use; see
+https://berean.bible/licensing.htm and the terms at
+https://berean.bible/terms.htm
+
+Attribution (voluntary, and included here in appreciation): Berean
+Standard Bible, produced in cooperation with Bible Hub, Discovery Bible,
+unfoldingWord, Bible Aquifer, OpenBible.com, and the Berean Bible
+Translation Committee. Free resources are available at BereanBible.com.
