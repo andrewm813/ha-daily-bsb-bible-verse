@@ -39,6 +39,15 @@ class _DailyBibleVerseSensorBase(
             manufacturer="Berean Bible Translation Committee",
             model=f"{TRANSLATION_NAME} ({TRANSLATION_ABBREVIATION})",
         )
+        # Preserve the established entity IDs across Home Assistant versions.
+        # Older HA uses _attr_suggested_object_id (set by subclasses); newer
+        # HA derives the suggested object ID from entity_id itself when it
+        # is set before the entity is added, and otherwise prefixes the
+        # device name. Setting both keeps sensor.daily_bible_verse and
+        # sensor.daily_bible_verse_reference stable.
+        suggested = getattr(self, "_attr_suggested_object_id", None)
+        if suggested:
+            self.entity_id = f"sensor.{suggested}"
 
     @property
     def _data(self) -> DailyVerseData | None:
