@@ -36,7 +36,7 @@ Screenshots are placeholders for now and will be added in a future update:
   verse (see [How the yearly no-repeat system works](#how-the-yearly-no-repeat-system-works)).
 - **Changes at local midnight:** based on Home Assistant's configured time
   zone; the same verse is shown all day, across restarts.
-- **Offline and self-contained:** the complete BSB text is bundled in the
+- **Offline and self-contained:** the BSB verse text is bundled in the
   integration. No cloud service, account, API key, or network calls at
   runtime.
 - **Useful attributes:** both sensors expose the reference, verse text,
@@ -278,7 +278,7 @@ python3 -m pytest tests/test_verses.py
 ```
 
 The Home Assistant integration tests use
-[pytest-homeassistant-custom-component](https://github.com/matt2005/pytest-homeassistant-custom-component)
+[pytest-homeassistant-custom-component](https://github.com/MatthewFlamm/pytest-homeassistant-custom-component)
 (which installs the matching Home Assistant version):
 
 ```bash
