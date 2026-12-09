@@ -39,7 +39,7 @@ class DailyBibleVerseCoordinator(DataUpdateCoordinator[DailyVerseData]):
         super().__init__(
             hass,
             logger=logging.getLogger(__name__),
-            name="Daily Bible Verse",
+            name="Daily BSB Bible Verse",
             config_entry=entry,
         )
         self._selector: DailyVerseSelector | None = None

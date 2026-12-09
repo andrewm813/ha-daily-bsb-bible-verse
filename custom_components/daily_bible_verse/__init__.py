@@ -1,4 +1,4 @@
-"""Daily Bible Verse integration for Home Assistant.
+"""Daily BSB Bible Verse integration for Home Assistant.
 
 Provides two sensors (Berean Standard Bible, BSB):
 

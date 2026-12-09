@@ -35,7 +35,7 @@ class _DailyBibleVerseSensorBase(
         super().__init__(coordinator)
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, DOMAIN)},
-            name="Daily Bible Verse",
+            name="Daily BSB Bible Verse",
             manufacturer="Berean Bible Translation Committee",
             model=f"{TRANSLATION_NAME} ({TRANSLATION_ABBREVIATION})",
         )

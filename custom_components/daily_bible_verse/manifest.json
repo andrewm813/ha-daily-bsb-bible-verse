@@ -1,11 +1,14 @@
 {
   "domain": "daily_bible_verse",
-  "name": "Daily Bible Verse",
-  "codeowners": [],
+  "name": "Daily BSB Bible Verse",
+  "codeowners": [
+    "@andrewm813"
+  ],
   "config_flow": true,
   "dependencies": [],
-  "documentation": "https://berean.bible/downloads.htm",
+  "documentation": "https://github.com/andrewm813/ha-daily-bsb-bible-verse",
   "iot_class": "calculated",
+  "issue_tracker": "https://github.com/andrewm813/ha-daily-bsb-bible-verse/issues",
   "requirements": [],
   "version": "1.0.0"
 }

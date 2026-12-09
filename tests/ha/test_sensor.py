@@ -22,7 +22,7 @@ from custom_components.daily_bible_verse.const import DOMAIN
 
 async def test_sensors_created_with_expected_entity_ids(hass: HomeAssistant) -> None:
     """The two sensors appear as sensor.daily_bible_verse(_reference)."""
-    entry = MockConfigEntry(domain=DOMAIN, title="Daily Bible Verse", data={})
+    entry = MockConfigEntry(domain=DOMAIN, title="Daily BSB Bible Verse", data={})
     entry.add_to_hass(hass)
 
     assert await hass.config_entries.async_setup(entry.entry_id)
@@ -58,7 +58,7 @@ async def test_sensors_created_with_expected_entity_ids(hass: HomeAssistant) -> 
     assert verse_entity.device_id == reference_entity.device_id
     device = device_registry.async_get(verse_entity.device_id)
     assert device is not None
-    assert device.name == "Daily Bible Verse"
+    assert device.name == "Daily BSB Bible Verse"
 
     assert await hass.config_entries.async_unload(entry.entry_id)
     await hass.async_block_till_done()
@@ -75,7 +75,7 @@ async def test_config_flow_creates_single_entry(hass: HomeAssistant) -> None:
         result["flow_id"], user_input={}
     )
     assert result["type"] == FlowResultType.CREATE_ENTRY
-    assert result["title"] == "Daily Bible Verse"
+    assert result["title"] == "Daily BSB Bible Verse"
 
     await hass.async_block_till_done()
 
@@ -95,7 +95,7 @@ async def test_verse_changes_at_local_midnight(
     # at local midnight.
     local_tz = dt_util.now().tzinfo
     freezer.move_to(datetime(2026, 12, 8, 23, 59, tzinfo=local_tz))
-    entry = MockConfigEntry(domain=DOMAIN, title="Daily Bible Verse", data={})
+    entry = MockConfigEntry(domain=DOMAIN, title="Daily BSB Bible Verse", data={})
     entry.add_to_hass(hass)
     assert await hass.config_entries.async_setup(entry.entry_id)
     await hass.async_block_till_done()

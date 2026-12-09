@@ -1,24 +1,120 @@
-# Daily Bible Verse for Home Assistant
+# Daily BSB Bible Verse
 
-A [Home Assistant](https://www.home-assistant.io) custom integration
-(installable via [HACS](https://hacs.xyz)) that shows a different Bible
-verse every day from the **Berean Standard Bible (BSB)** — chosen pseudo-
-randomly, and guaranteed **never to repeat within a calendar year**.
+A [Home Assistant](https://www.home-assistant.io) custom integration that
+shows a different Bible verse every day from the **Berean Standard Bible
+(BSB)**. The verse is selected pseudo-randomly for each local date, and
+the selection system guarantees that **no verse repeats within a calendar
+year**.
 
-It creates exactly two sensors:
+The integration creates exactly two sensors:
 
 | Entity ID | State |
 |---|---|
 | `sensor.daily_bible_verse` | Today's verse text |
-| `sensor.daily_bible_verse_reference` | Where the verse comes from, e.g. `Psalm 119:101` |
+| `sensor.daily_bible_verse_reference` | Where the verse comes from, e.g. `Matthew 10:10` |
 
-Both sensors also carry attributes (`reference`, `verse_text`, `book`,
-`chapter`, `verse`, `translation`, `date`, `day_of_year`, `pool_size`) so
-they are easy to use in templates and dashboard cards. The verse is taken
-from text bundled with the integration: there is no API key, no account,
-and no internet connection needed at runtime.
+The verse text is bundled with the integration, so after installation it
+works completely offline — no API key, no account, and no internet
+connection are needed at runtime.
 
-## Example dashboard card
+## Screenshots
+
+Screenshots are placeholders for now and will be added in a future update:
+
+| View | Screenshot |
+|---|---|
+| Dashboard card showing verse and reference | *Placeholder — screenshot to be added* |
+| Device page with both sensors | *Placeholder — screenshot to be added* |
+| Entities list (`sensor.daily_bible_verse`, `sensor.daily_bible_verse_reference`) | *Placeholder — screenshot to be added* |
+
+## Features
+
+- **Two sensors:** `sensor.daily_bible_verse` (verse text) and
+  `sensor.daily_bible_verse_reference` (Bible reference).
+- **No repeats within a calendar year:** each year's verses are a seeded
+  permutation of the whole verse pool, so every day gets a different
+  verse (see [How the yearly no-repeat system works](#how-the-yearly-no-repeat-system-works)).
+- **Changes at local midnight:** based on Home Assistant's configured time
+  zone; the same verse is shown all day, across restarts.
+- **Offline and self-contained:** the complete BSB text is bundled in the
+  integration. No cloud service, account, API key, or network calls at
+  runtime.
+- **Useful attributes:** both sensors expose the reference, verse text,
+  book, chapter, verse number, translation, date, day of year, and pool
+  size as attributes (see [Sensor documentation](#sensor-documentation)).
+- **Grouped as one device:** both sensors appear under a single
+  "Daily BSB Bible Verse" device in Home Assistant.
+- **Nothing to configure:** one confirm step in the config flow, no
+  options, no credential prompts. Only one instance can be added.
+
+## Requirements and compatibility
+
+- **Home Assistant 2024.11.0 or newer** (declared as the minimum version
+  in `hacs.json`; the integration uses `runtime_data`, introduced in
+  Home Assistant 2024.11).
+- Developed and tested with **Home Assistant 2026.2.3**.
+- [HACS](https://hacs.xyz) is optional — manual installation is supported
+  (see below).
+- No Python package dependencies: the integration ships no `requirements`
+  and uses only Home Assistant/Python standard functionality plus its
+  bundled data file, so it runs on any Home Assistant installation type
+  (Container, Core, Supervised/OS, etc.).
+
+## Installation
+
+### HACS installation (recommended)
+
+This integration is installed as a **custom HACS repository** (it is not
+yet submitted to the default HACS store):
+
+1. In Home Assistant, open **HACS → Integrations**.
+2. Open the **⋮** menu (top right) → **Custom repositories**.
+3. Add the repository URL:
+   `https://github.com/andrewm813/ha-daily-bsb-bible-verse`
+   and choose category **Integration**, then click **Add**.
+4. Find **Daily BSB Bible Verse** in the HACS integrations list and click
+   **Download** to install it.
+5. Restart Home Assistant if HACS prompts you to.
+6. Continue with [Integration setup](#integration-setup).
+
+### Manual installation
+
+1. Download this repository (GitHub **Code → Download ZIP**) or clone it:
+   `https://github.com/andrewm813/ha-daily-bsb-bible-verse`
+2. Copy the **`custom_components/daily_bible_verse`** folder — including
+   `verses.tsv` and `manifest.json` — into your Home Assistant
+   configuration's `custom_components` directory, so the result is:
+
+   ```text
+   config/custom_components/daily_bible_verse/manifest.json
+   config/custom_components/daily_bible_verse/verses.tsv
+   config/custom_components/daily_bible_verse/sensor.py
+   ... (the rest of the folder)
+   ```
+
+3. Restart Home Assistant.
+4. Continue with [Integration setup](#integration-setup).
+
+## Integration setup
+
+1. Go to **Settings → Devices & services**.
+2. Click **Add integration** (bottom right) and search for
+   **Daily BSB Bible Verse**.
+3. Submit the confirmation form. There are no fields to fill in and no
+   further settings afterwards.
+4. The integration creates one device ("Daily BSB Bible Verse") with two
+   sensors, by default:
+   - `sensor.daily_bible_verse`
+   - `sensor.daily_bible_verse_reference`
+
+Only **one** instance can be configured. Trying to add it a second time
+aborts with `single_instance_allowed`, because one pair of sensors always
+shows the same daily verse. If the default entity IDs are already taken
+for example by a template sensor you created yourself, Home Assistant
+suffixes the new ones (e.g. `sensor.daily_bible_verse_2`); you can rename
+entity IDs under **Settings → Devices & services → Entities**.
+
+### Example dashboard card
 
 ```yaml
 type: markdown
@@ -26,89 +122,155 @@ content: >-
   {{ states('sensor.daily_bible_verse') }}
 
   — **{{ states('sensor.daily_bible_verse_reference') }}** (Berean Standard Bible)
-card_mod:
-  style: |
-    ha-card { font-size: 18px; }
 ```
 
-Or simply add both entities to an **Entities** card.
+Both sensors can also be added to a plain **Entities** card.
 
-## Installation
+## Sensor documentation
 
-### Via HACS (recommended)
+Both sensors describe the same verse for the current local date. They are
+refreshed when the integration is set up and again at local midnight;
+there is no polling interval and no “next verse” action.
 
-1. In Home Assistant, open **HACS → Integrations**.
-2. Open the **⋮** menu → **Custom repositories**.
-3. Add this repository's GitHub URL, choose category **Integration**, and
-   click **Add**.
-4. Find **Daily Bible Verse** in HACS and click **Download** (install).
-5. Restart Home Assistant if HACS prompts you to.
-6. Go to **Settings → Devices & services → Add integration**, search for
-   **Daily Bible Verse**, and submit the form. That's it — there are no
-   settings to configure.
+### `sensor.daily_bible_verse`
 
-By default the sensors are created as `sensor.daily_bible_verse` and
-`sensor.daily_bible_verse_reference`. If those entity IDs are already
-taken (for example by a template sensor you made yourself), Home Assistant
-will suffix them (`_2`, …); you can rename them under
-**Settings → Devices & services → Entities**.
+| Field | Value |
+|---|---|
+| Name | Daily Bible Verse |
+| State | The verse text for today |
+| Example state | `Take no bag for the road, or second tunic, or sandals, or staff; for the worker is worthy of his provisions.` |
+| Example reference (attribute) | `Matthew 10:10` |
 
-### Manual installation
+### `sensor.daily_bible_verse_reference`
 
-Copy the `custom_components/daily_bible_verse` folder from this repository
-into your Home Assistant `config/custom_components/` directory, restart
-Home Assistant, then add the integration as in step 6 above.
+| Field | Value |
+|---|---|
+| Name | Daily Bible Verse Reference |
+| State | Where today's verse comes from, as `Book Chapter:Verse` |
+| Example state | `Matthew 10:10` |
+| Example verse text (attribute) | `Take no bag for the road, or second tunic, or sandals, or staff; for the worker is worthy of his provisions.` |
 
-## How the verse is chosen (and why it never repeats)
+(The examples above are the verse selected for 2026-12-08 with the
+bundled data.)
 
-- The bundled BSB text is reduced at load time to a pool of **26,887
-  complete verses** (see [The verse pool](#the-verse-pool) below).
-- For each calendar year, the pool is put into a deterministic,
-  seeded permutation (a shuffle driven by a small built-in PRNG seeded
-  from the year — the same verse order on every install, every restart,
-  and every Python version). The verse for a date is
-  `permutation[day_of_year - 1]`.
-- A permutation contains each verse exactly once, so **no verse can
-  repeat within a calendar year** (365 days, or 366 in a leap year).
-  The verse is the same all day and changes at local midnight in Home
-  Assistant's configured time zone. A new permutation is used each year.
-- Because the selection is purely a function of the date, nothing is
-  stored in Home Assistant and restarts/backups can never cause a repeat.
+### Attributes
 
-## The verse pool
+Both sensors carry the same attributes:
 
-`custom_components/daily_bible_verse/verses.tsv` is the official BSB
-verse-by-verse text (`bsb.txt` from [bereanbible.com](https://bereanbible.com/downloads.htm)),
-in Bible order, with whitespace normalised. The BSB was dedicated to the
-public domain on 30 April 2023 (see [NOTICE](NOTICE)).
+| Attribute | Type | Description |
+|---|---|---|
+| `reference` | string | Full reference, e.g. `Matthew 10:10` |
+| `verse_text` | string | The full verse text |
+| `book` | string | Book name, e.g. `Matthew`, `1 Samuel`, `Psalm` |
+| `chapter` | integer | Chapter number |
+| `verse` | integer | Verse number within the chapter |
+| `translation` | string | `Berean Standard Bible (BSB)` |
+| `date` | string | Local date the verse is for, ISO format (`YYYY-MM-DD`) |
+| `day_of_year` | integer | Day of the year (1–365, or 1–366 in a leap year) |
+| `pool_size` | integer | Number of verses in the current pool (26,887 with the bundled data) |
 
-Of its 31,086 verses with text, the daily pool excludes:
+## How the yearly no-repeat system works
 
-- verses with no text in the source (16 in the current release),
-- verses whose text duplicates an earlier verse (parallel passages;
-  the first reference is kept — this means the verse *text* itself can
-  never repeat within a year either), and
-- verses that are fragments cut off mid-sentence by the verse division,
-  i.e. that do not end in `.`, `?`, `!` (or a closing quote), so they
-  would not read sensibly on their own.
+- The bundled `verses.tsv` is the official BSB verse-by-verse text in
+  Bible order (31,086 verses with text). At load time it is reduced to a
+  pool of **26,887 verses** that can stand alone as a daily verse:
+  - verses with no text in the source are skipped,
+  - verses whose text duplicates an earlier verse (parallel passages;
+    the first reference is kept, so the verse *text* cannot repeat
+    either), and
+  - verses cut off mid-sentence by the verse division — i.e. not ending
+    in `.`, `?`, `!`, or a closing quote — are skipped.
+- For each calendar year, the pool is placed in a deterministic,
+  seeded permutation (a Fisher–Yates shuffle driven by a small built-in
+  SplitMix64 PRNG seeded with a hash of the year). The verse for a date
+  is `permutation[day_of_year - 1]`.
+- Because a permutation contains every verse exactly once, **no verse
+  can repeat within the same calendar year**, including leap years
+  (366 days, 366 different verses). A new permutation is used each year,
+  so a verse may appear in a later year.
+- Because the selection is purely a function of the local date, it is
+  identical on every installation and restart, and does not depend on
+  the Python version's `random` implementation. Nothing about which
+  verses have been shown needs to be stored.
 
-Short but complete verses such as John 11:35 ("Jesus wept.") stay in.
+Note that this is a random verse from the whole Bible, not a curated list
+of popular or encouraging verses: on a given day you may receive a Psalm,
+a parable, a proverb, or a verse of narrative history.
 
-Note this is a *random verse from the whole Bible*, not a curated list of
-popular or encouraging verses: on any given day you may get a Psalm, a
-parable, a proverb, or a verse of narrative history.
+## Data storage and persistence behavior
 
-To rebuild `verses.tsv` from the official source (e.g. after a new BSB
-printing):
+- **Bundled data:** `custom_components/daily_bible_verse/verses.tsv`
+  (the BSB text) is read from disk when the integration is set up —
+  in Home Assistant's executor, not the event loop — reduced to the
+  pool described above, and cached in memory for the life of the
+  Home Assistant process.
+- **Stored by the integration:** nothing. The integration creates no
+  files in `.storage`, uses no database tables of its own, and writes no
+  restore-state entries. The config entry stores only an empty `data`
+  dictionary and its title, as created by the config flow.
+- **Stored by Home Assistant core:** the standard device and entity
+  registry entries for the one device and two sensors, exactly as for
+  any other integration.
+- **Selection state:** not stored anywhere. Today's verse is recomputed
+  from today's date whenever needed, so restarting Home Assistant (or
+  restoring a backup onto another machine with the same bundled data)
+  always shows the same verse for the same local date. The no-repeat
+  guarantee applies within a calendar year for a given installed version
+  of the bundled data.
+- **Network:** none at runtime. The integration makes no API calls and
+  sends no telemetry. (Downloading the integration itself, or rebuilding
+  the data file with the script below, obviously requires internet.)
 
-```bash
-python3 scripts/build_verses.py
-```
+## Troubleshooting
+
+**The integration doesn't appear in “Add integration” after installing**
+
+- Restart Home Assistant after installing (both HACS and manual installs
+  require a restart before the integration can be added).
+- For manual installs, check the folder structure: it must be
+  `config/custom_components/daily_bible_verse/manifest.json` — not nested
+  inside an extra folder — and `verses.tsv` must be in the same folder.
+
+**The sensors are missing or unavailable**
+
+- Check **Settings → Devices & services** for the “Daily BSB Bible Verse”
+  device, and **Settings → System → Logs** for `daily_bible_verse`
+  errors.
+- Confirm your Home Assistant version is 2024.11.0 or newer.
+- Reinstall or re-copy the complete `daily_bible_verse` folder (in
+  particular `verses.tsv`) and restart.
+
+**My entity IDs are different (e.g. `sensor.daily_bible_verse_2`)**
+
+That happens when the default IDs were already in use. Rename them under
+**Settings → Devices & services → Entities**, or remove the conflicting
+sensor if it was only a placeholder.
+
+**The verse didn't change when I expected it to**
+
+The verse changes at **midnight in Home Assistant's configured time
+zone** (check **Settings → System**), not at midnight UTC and not when
+the integration is restarted — a restart recomputes the same day's verse.
+If you are just before midnight, wait for the rollover.
+
+**Adding the integration a second time is refused**
+
+That is by design (`single_instance_allowed`): there is only one daily
+verse, so a second pair of sensors would be a duplicate. Remove the
+existing config entry first if you need to recreate it, then add it
+again.
+
+**HACS doesn't find the integration**
+
+Add it as a **custom repository** (category **Integration**) using the
+URL above — it is not yet in the default HACS store. After adding a
+custom repository, refresh the HACS integrations list if needed.
 
 ## Development
 
-The verse-pool logic (`custom_components/daily_bible_verse/verses.py`)
-has no Home Assistant dependencies and is tested with plain `pytest`:
+The verse pool and selection logic in
+`custom_components/daily_bible_verse/verses.py` has no Home Assistant
+dependencies and can be tested with plain `pytest`:
 
 ```bash
 pip install pytest
@@ -116,29 +278,44 @@ python3 -m pytest tests/test_verses.py
 ```
 
 The Home Assistant integration tests use
-[pytest-homeassistant-custom-component](https://github.com/matt2005/pytest-homeassistant-custom-component):
+[pytest-homeassistant-custom-component](https://github.com/matt2005/pytest-homeassistant-custom-component)
+(which installs the matching Home Assistant version):
 
 ```bash
 pip install pytest-homeassistant-custom-component
 python3 -m pytest tests/ha
 ```
 
+To rebuild `verses.tsv` from the official BSB text (e.g. after a new BSB
+printing — this needs internet access):
+
+```bash
+python3 scripts/build_verses.py
+```
+
 GitHub Actions validates the integration with the HACS and hassfest
-validators and runs both test suites on every push/pull request.
+validators and runs both test suites on every push and pull request.
 
-## Publishing / installing your own fork via HACS
+## License and attribution
 
-The repository root must contain `custom_components/daily_bible_verse/`
-and `hacs.json` (both already here), so you can point HACS' *Custom
-repositories* at a fork as described above. When publishing your own fork,
-set `documentation` and `codeowners` in
-`custom_components/daily_bible_verse/manifest.json` to your repository
-(they are left generic here because they depend on your GitHub account;
-`documentation` currently points at the BSB source site). To submit the
-integration to the default HACS store, follow the
-[HACS publishing documentation](https://hacs.xyz/docs/publish/start).
+- **Integration code:** MIT-licensed — see [LICENSE](LICENSE).
+- **Berean Standard Bible text:** the BSB was dedicated to the **public
+  domain** on 30 April 2023; no licence is required for any use. See
+  [NOTICE](NOTICE), the [BSB licensing page](https://berean.bible/licensing.htm),
+  and the [BSB terms](https://berean.bible/terms.htm).
 
-## Licence
+`verses.tsv` is derived, with whitespace normalised, from the official
+BSB verse-by-verse text published by the Berean Bible Translation
+Committee at [bereanbible.com](https://bereanbible.com/downloads.htm):
 
-The integration code is MIT-licensed (see [LICENSE](LICENSE)).
-The bundled BSB text is public domain (see [NOTICE](NOTICE)).
+> The Holy Bible, Berean Standard Bible, BSB is produced in cooperation
+> with Bible Hub, Discovery Bible, unfoldingWord, Bible Aquifer,
+> OpenBible.com, and the Berean Bible Translation Committee. This text of
+> God's Word has been dedicated to the public domain. Free resources and
+> databases are available at BereanBible.com.
+
+## Links
+
+- Repository: https://github.com/andrewm813/ha-daily-bsb-bible-verse
+- Issues: https://github.com/andrewm813/ha-daily-bsb-bible-verse/issues
+- Releases: https://github.com/andrewm813/ha-daily-bsb-bible-verse/releases

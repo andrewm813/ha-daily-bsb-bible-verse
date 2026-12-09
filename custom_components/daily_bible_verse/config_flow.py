@@ -1,4 +1,4 @@
-"""Config flow for Daily Bible Verse.
+"""Config flow for Daily BSB Bible Verse.
 
 There is nothing to configure: the bundled Berean Standard Bible text is
 used offline, one verse is chosen per local date, and only a single
@@ -24,6 +24,6 @@ class DailyBibleVerseConfigFlow(ConfigFlow, domain=DOMAIN):
             return self.async_abort(reason="single_instance_allowed")
 
         if user_input is not None:
-            return self.async_create_entry(title="Daily Bible Verse", data={})
+            return self.async_create_entry(title="Daily BSB Bible Verse", data={})
 
         return self.async_show_form(step_id="user", data_schema=vol.Schema({}))

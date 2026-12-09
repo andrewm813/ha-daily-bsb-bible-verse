@@ -2,12 +2,12 @@
   "config": {
     "step": {
       "user": {
-        "title": "Daily Bible Verse",
+        "title": "Daily BSB Bible Verse",
         "description": "Add two sensors with a Berean Standard Bible (BSB) verse for today:\n\n- Daily Bible Verse: the verse text\n- Daily Bible Verse Reference: where the verse comes from\n\nThe verse changes at midnight (your Home Assistant time zone) and never repeats within a calendar year."
       }
     },
     "abort": {
-      "single_instance_allowed": "Daily Bible Verse is already configured. Only one instance (one pair of sensors) is allowed."
+      "single_instance_allowed": "Daily BSB Bible Verse is already configured. Only one instance (one pair of sensors) is allowed."
     }
   }
 }

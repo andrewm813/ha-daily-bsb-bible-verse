@@ -1,5 +1,5 @@
 {
-  "name": "Daily Bible Verse",
+  "name": "Daily BSB Bible Verse",
   "homeassistant": "2024.11.0",
   "render_readme": true
 }
