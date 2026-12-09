@@ -77,7 +77,7 @@ class DailyBibleVerseSensor(_DailyBibleVerseSensorBase):
     _attr_name = "Daily Bible Verse"
     _attr_suggested_object_id = "daily_bible_verse"
     _attr_unique_id = f"{DOMAIN}_verse"
-    _attr_icon = "mdi-book-open-variant"
+    _attr_icon = "mdi-book-cross"
 
     @property
     def native_value(self) -> str | None:
