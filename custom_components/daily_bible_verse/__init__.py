@@ -2,8 +2,8 @@
 
 Provides two sensors (Berean Standard Bible, BSB):
 
-* ``sensor.daily_bible_verse`` -- the verse text for the current local date
-* ``sensor.daily_bible_verse_reference`` -- where that verse comes from
+* ``sensor.daily_verse`` -- the verse text for the current local date
+* ``sensor.daily_verse_reference`` -- where that verse comes from
 
 The verse changes at local midnight (Home Assistant's configured time
 zone) and never repeats within a calendar year; see ``verses.py``.

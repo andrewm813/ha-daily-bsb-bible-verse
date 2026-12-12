@@ -10,8 +10,8 @@ The integration creates exactly two sensors:
 
 | Entity ID | State |
 |---|---|
-| `sensor.daily_bible_verse` | Today's verse text |
-| `sensor.daily_bible_verse_reference` | Where the verse comes from, e.g. `Matthew 10:10` |
+| `sensor.daily_verse` | Today's verse text |
+| `sensor.daily_verse_reference` | Where the verse comes from, e.g. `Matthew 10:10` |
 
 The verse text is bundled with the integration, so after installation it
 works completely offline — no API key, no account, and no internet
@@ -25,12 +25,12 @@ Screenshots are placeholders for now and will be added in a future update:
 |---|---|
 | Dashboard card showing verse and reference | *Placeholder — screenshot to be added* |
 | Device page with both sensors | *Placeholder — screenshot to be added* |
-| Entities list (`sensor.daily_bible_verse`, `sensor.daily_bible_verse_reference`) | *Placeholder — screenshot to be added* |
+| Entities list (`sensor.daily_verse`, `sensor.daily_verse_reference`) | *Placeholder — screenshot to be added* |
 
 ## Features
 
-- **Two sensors:** `sensor.daily_bible_verse` (verse text) and
-  `sensor.daily_bible_verse_reference` (Bible reference).
+- **Two sensors:** `sensor.daily_verse` (verse text) and
+  `sensor.daily_verse_reference` (Bible reference).
 - **No repeats within a calendar year:** each year's verses are a seeded
   permutation of the whole verse pool, so every day gets a different
   verse (see [How the yearly no-repeat system works](#how-the-yearly-no-repeat-system-works)).
@@ -104,24 +104,34 @@ yet submitted to the default HACS store):
    further settings afterwards.
 4. The integration creates one device ("Daily BSB Bible Verse") with two
    sensors, by default:
-   - `sensor.daily_bible_verse`
-   - `sensor.daily_bible_verse_reference`
+   - `sensor.daily_verse`
+   - `sensor.daily_verse_reference`
 
 Only **one** instance can be configured. Trying to add it a second time
 aborts with `single_instance_allowed`, because one pair of sensors always
 shows the same daily verse. If the default entity IDs are already taken
 for example by a template sensor you created yourself, Home Assistant
-suffixes the new ones (e.g. `sensor.daily_bible_verse_2`); you can rename
+suffixes the new ones (e.g. `sensor.daily_verse_2`); you can rename
 entity IDs under **Settings → Devices & services → Entities**.
+
+> **Upgrading from v1.0.1 or earlier:** the default entity IDs changed from
+> `sensor.daily_bible_verse` / `sensor.daily_bible_verse_reference` to the
+> shorter IDs above. Existing installations keep their current entity IDs
+> automatically (Home Assistant preserves registered entity IDs, and this
+> integration's unique IDs are unchanged, so no history or automations are
+> lost). To adopt the new IDs, rename the entities under
+> **Settings → Devices & services → Entities**, or remove and re-add the
+> integration. New installations get `sensor.daily_verse` and
+> `sensor.daily_verse_reference` by default.
 
 ### Example dashboard card
 
 ```yaml
 type: markdown
 content: >-
-  {{ states('sensor.daily_bible_verse') }}
+  {{ states('sensor.daily_verse') }}
 
-  — **{{ states('sensor.daily_bible_verse_reference') }}** (Berean Standard Bible)
+  — **{{ states('sensor.daily_verse_reference') }}** (Berean Standard Bible)
 ```
 
 Both sensors can also be added to a plain **Entities** card.
@@ -132,7 +142,7 @@ Both sensors describe the same verse for the current local date. They are
 refreshed when the integration is set up and again at local midnight;
 there is no polling interval and no “next verse” action.
 
-### `sensor.daily_bible_verse`
+### `sensor.daily_verse`
 
 | Field | Value |
 |---|---|
@@ -141,7 +151,7 @@ there is no polling interval and no “next verse” action.
 | Example state | `Take no bag for the road, or second tunic, or sandals, or staff; for the worker is worthy of his provisions.` |
 | Example reference (attribute) | `Matthew 10:10` |
 
-### `sensor.daily_bible_verse_reference`
+### `sensor.daily_verse_reference`
 
 | Field | Value |
 |---|---|
@@ -240,7 +250,7 @@ a parable, a proverb, or a verse of narrative history.
 - Reinstall or re-copy the complete `daily_bible_verse` folder (in
   particular `verses.tsv`) and restart.
 
-**My entity IDs are different (e.g. `sensor.daily_bible_verse_2`)**
+**My entity IDs are different (e.g. `sensor.daily_verse_2`)**
 
 That happens when the default IDs were already in use. Rename them under
 **Settings → Devices & services → Entities**, or remove the conflicting

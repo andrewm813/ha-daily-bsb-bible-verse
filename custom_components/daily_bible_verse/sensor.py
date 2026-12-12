@@ -2,8 +2,8 @@
 
 Two sensors are created:
 
-* ``sensor.daily_bible_verse`` -- state is the verse text
-* ``sensor.daily_bible_verse_reference`` -- state is e.g. ``Genesis 1:1``
+* ``sensor.daily_verse`` -- state is the verse text
+* ``sensor.daily_verse_reference`` -- state is e.g. ``Genesis 1:1``
 
 Both carry the other value (and book/chapter/verse, date and pool size)
 as attributes so dashboard cards and templates only need one lookup.
@@ -43,8 +43,8 @@ class _DailyBibleVerseSensorBase(
         # Older HA uses _attr_suggested_object_id (set by subclasses); newer
         # HA derives the suggested object ID from entity_id itself when it
         # is set before the entity is added, and otherwise prefixes the
-        # device name. Setting both keeps sensor.daily_bible_verse and
-        # sensor.daily_bible_verse_reference stable.
+        # device name. Setting both keeps sensor.daily_verse and
+        # sensor.daily_verse_reference stable.
         suggested = getattr(self, "_attr_suggested_object_id", None)
         if suggested:
             self.entity_id = f"sensor.{suggested}"
@@ -75,7 +75,7 @@ class DailyBibleVerseSensor(_DailyBibleVerseSensorBase):
     """Sensor whose state is today's verse text."""
 
     _attr_name = "Daily Bible Verse"
-    _attr_suggested_object_id = "daily_bible_verse"
+    _attr_suggested_object_id = "daily_verse"
     _attr_unique_id = f"{DOMAIN}_verse"
     _attr_icon = "mdi-book-cross"
 
@@ -93,7 +93,7 @@ class DailyBibleVerseReferenceSensor(_DailyBibleVerseSensorBase):
     """Sensor whose state is where today's verse comes from."""
 
     _attr_name = "Daily Bible Verse Reference"
-    _attr_suggested_object_id = "daily_bible_verse_reference"
+    _attr_suggested_object_id = "daily_verse_reference"
     _attr_unique_id = f"{DOMAIN}_reference"
     _attr_icon = "mdi-book-open-page-variant"
 

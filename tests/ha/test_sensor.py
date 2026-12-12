@@ -21,15 +21,15 @@ from custom_components.daily_bible_verse.const import DOMAIN
 
 
 async def test_sensors_created_with_expected_entity_ids(hass: HomeAssistant) -> None:
-    """The two sensors appear as sensor.daily_bible_verse(_reference)."""
+    """The two sensors appear as sensor.daily_verse(_reference)."""
     entry = MockConfigEntry(domain=DOMAIN, title="Daily BSB Bible Verse", data={})
     entry.add_to_hass(hass)
 
     assert await hass.config_entries.async_setup(entry.entry_id)
     await hass.async_block_till_done()
 
-    verse_state = hass.states.get("sensor.daily_bible_verse")
-    reference_state = hass.states.get("sensor.daily_bible_verse_reference")
+    verse_state = hass.states.get("sensor.daily_verse")
+    reference_state = hass.states.get("sensor.daily_verse_reference")
     assert verse_state is not None
     assert reference_state is not None
     assert verse_state.state not in (None, "", STATE_UNAVAILABLE)
@@ -50,8 +50,8 @@ async def test_sensors_created_with_expected_entity_ids(hass: HomeAssistant) -> 
     # Both entities belong to one device.
     entity_registry = er.async_get(hass)
     device_registry = dr.async_get(hass)
-    verse_entity = entity_registry.async_get("sensor.daily_bible_verse")
-    reference_entity = entity_registry.async_get("sensor.daily_bible_verse_reference")
+    verse_entity = entity_registry.async_get("sensor.daily_verse")
+    reference_entity = entity_registry.async_get("sensor.daily_verse_reference")
     assert verse_entity is not None
     assert reference_entity is not None
     assert verse_entity.device_id is not None
@@ -100,7 +100,7 @@ async def test_verse_changes_at_local_midnight(
     assert await hass.config_entries.async_setup(entry.entry_id)
     await hass.async_block_till_done()
 
-    reference_state = hass.states.get("sensor.daily_bible_verse_reference")
+    reference_state = hass.states.get("sensor.daily_verse_reference")
     assert reference_state is not None
     assert reference_state.attributes["date"] == "2026-12-08"
     # Frozen vector for the bundled BSB pool (see tests/test_verses.py).
@@ -115,8 +115,8 @@ async def test_verse_changes_at_local_midnight(
     freezer.move_to(after_midnight)
     await hass.async_block_till_done()
 
-    reference_state = hass.states.get("sensor.daily_bible_verse_reference")
-    verse_state = hass.states.get("sensor.daily_bible_verse")
+    reference_state = hass.states.get("sensor.daily_verse_reference")
+    verse_state = hass.states.get("sensor.daily_verse")
     assert reference_state is not None
     assert verse_state is not None
     assert reference_state.attributes["date"] == "2026-12-09"
