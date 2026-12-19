@@ -64,18 +64,20 @@ Screenshots are placeholders for now and will be added in a future update:
 
 ### HACS installation (recommended)
 
-This integration is installed as a **custom HACS repository** (it is not
-yet submitted to the default HACS store):
+This integration is available in the **default HACS store**:
 
 1. In Home Assistant, open **HACS → Integrations**.
-2. Open the **⋮** menu (top right) → **Custom repositories**.
-3. Add the repository URL:
-   `https://github.com/andrewm813/ha-daily-bsb-bible-verse`
-   and choose category **Integration**, then click **Add**.
-4. Find **Daily BSB Bible Verse** in the HACS integrations list and click
-   **Download** to install it.
-5. Restart Home Assistant if HACS prompts you to.
-6. Continue with [Integration setup](#integration-setup).
+2. Find **Daily BSB Bible Verse** in the integrations list (use the search
+   box at the top if needed) and click it.
+3. Click **Download** to install it.
+4. Restart Home Assistant if HACS prompts you to.
+5. Continue with [Integration setup](#integration-setup).
+
+> Installing as a **custom repository** also works, if you prefer to track
+> this repository directly: **HACS → Integrations → ⋮ → Custom
+> repositories**, add `https://github.com/andrewm813/ha-daily-bsb-bible-verse`
+> with category **Integration**, then download **Daily BSB Bible Verse** as
+> above.
 
 ### Manual installation
 
@@ -272,9 +274,11 @@ again.
 
 **HACS doesn't find the integration**
 
-Add it as a **custom repository** (category **Integration**) using the
-URL above — it is not yet in the default HACS store. After adding a
-custom repository, refresh the HACS integrations list if needed.
+It is available in the default HACS store — search for **Daily BSB Bible
+Verse** in **HACS → Integrations**. If it still doesn't appear, refresh the
+HACS integrations list, make sure your HACS/HACS data is up to date, or add
+the repository as a **custom repository** (category **Integration**) using
+the URL above.
 
 ## Development
 
